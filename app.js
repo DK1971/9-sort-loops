@@ -11,8 +11,24 @@
 */
 
 let numsArr = [1, 40, -5, 10, 0];
-function sortNums(arr) {
-  for (let i = 0; i < arr.length; i++) {
-    for (let j = 0; j < arr.lenght; j++) {}
+function sortNums(arr, direction = "asc") {
+  // Создаём копию массива, чтобы не изменять исходный numsArr
+  let newArr = [...arr];
+
+  for (let i = 0; i < newArr.length; i++) {
+    for (let j = i + 1; j < newArr.length; j++) {
+      const needSwap =
+        direction === "asc"
+          ? newArr[i] > newArr[j] // По возрастанию: меняем, если левый больше правого
+          : newArr[i] < newArr[j]; // По убыванию: меняем, если левый меньше правого
+
+      if (needSwap) {
+        let tempNum = newArr[i];
+        newArr[i] = newArr[j];
+        newArr[j] = tempNum;
+      }
+    }
   }
+  return newArr; // Возвращаем новый отсортированный массив
 }
+sortNums(numsArr);
